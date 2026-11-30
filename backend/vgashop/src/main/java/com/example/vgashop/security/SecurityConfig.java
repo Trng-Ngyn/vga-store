@@ -40,37 +40,36 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .csrf(csrf -> csrf.disable())
-            .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
-                // === PUBLIC endpoints ===
-                .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers("/uploads/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/brands/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/blogs/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/reviews/**").permitAll()
-                // POST reviews requires authentication to prevent anonymous submissions
-                .requestMatchers(HttpMethod.POST, "/api/reviews/**").authenticated()
-                // Payment gateway callbacks have no JWT — called by external servers
-                .requestMatchers("/api/payments/vnpay/callback").permitAll()
-                .requestMatchers("/api/payments/momo/callback").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/service-policies/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/settings/public").permitAll()
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        // === PUBLIC endpoints ===
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/uploads/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/brands/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/blogs/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/reviews/**").permitAll()
+                        // POST reviews requires authentication to prevent anonymous submissions
+                        .requestMatchers(HttpMethod.POST, "/api/reviews/**").authenticated()
+                        // Payment gateway callbacks have no JWT — called by external servers
+                        .requestMatchers("/api/payments/vnpay/callback").permitAll()
+                        .requestMatchers("/api/payments/momo/callback").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/service-policies/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/settings/public").permitAll()
 
-                // === ADMIN endpoints ===
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/staff/**").hasAnyRole("ADMIN", "STAFF")
+                        // === ADMIN endpoints ===
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/staff/**").hasAnyRole("ADMIN", "STAFF")
 
-                // === AUTHENTICATED endpoints ===
-                .requestMatchers("/api/orders/**").authenticated()
-                .requestMatchers("/api/cart/**").authenticated()
-                .requestMatchers("/api/users/**").authenticated()
-                .anyRequest().authenticated()
-            )
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                        // === AUTHENTICATED endpoints ===
+                        .requestMatchers("/api/orders/**").authenticated()
+                        .requestMatchers("/api/cart/**").authenticated()
+                        .requestMatchers("/api/users/**").authenticated()
+                        .anyRequest().authenticated())
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
