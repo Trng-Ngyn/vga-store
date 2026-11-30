@@ -105,7 +105,8 @@ collection_data = {
         "description": (
             "Bộ API Collection kiểm thử hộp đen toàn diện cho dự án VGA Store.\n"
             "Áp dụng EP (Equivalence Partitioning), BVA (Boundary Value Analysis), "
-            "Negative Validation, State Transition và RBAC Security."
+            "Negative Validation, State Transition và RBAC Security.\n"
+            "Jira Traceability (KAN): KAN-33..KAN-68 (https://kiemchungphanmem.atlassian.net)"
         ),
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
@@ -133,16 +134,28 @@ collection_data = {
                     desc="EP Valid Partition: Dữ liệu đăng ký hợp lệ."
                 ),
                 make_req(
-                    "BB-AUTH-02: POST Đăng ký Username ngắn hơn biên Min=3 ('ab') [BVA]",
+                    "BB-AUTH-02: POST Đăng ký Username ngắn hơn biên Min=5 ('abcd') [BVA]",
                     "POST", ["api", "auth", "register"],
                     body={
-                        "username": "ab",
+                        "username": "abcd",
                         "email": "bva_short@vga.local",
                         "password": "password123",
                         "fullName": "BVA Short"
                     },
                     tests=T_STATUS_400,
-                    desc="BVA Invalid Lower Boundary: username = 2 chars (< 3)."
+                    desc="[KAN-45] BVA Invalid Lower Boundary: username = 4 chars (< 5)."
+                ),
+                make_req(
+                    "BB-AUTH-02B: POST Đăng ký Username vượt biên Max=12 ('username_over_12') [BVA]",
+                    "POST", ["api", "auth", "register"],
+                    body={
+                        "username": "username_over_12",
+                        "email": "bva_longuser@vga.local",
+                        "password": "password123",
+                        "fullName": "BVA Long Username"
+                    },
+                    tests=T_STATUS_400,
+                    desc="[KAN-45][KAN-54] BVA Invalid Upper Boundary: username = 16 chars (> 12)."
                 ),
                 make_req(
                     "BB-AUTH-03: POST Đăng ký Email sai định dạng [EP Invalid]",
@@ -154,19 +167,31 @@ collection_data = {
                         "fullName": "Invalid Email"
                     },
                     tests=T_STATUS_400,
-                    desc="EP Invalid Partition: email thiếu @ và domain."
+                    desc="[KAN-39] EP Invalid Partition: email thiếu @ và domain."
                 ),
                 make_req(
-                    "BB-AUTH-04: POST Đăng ký Password dưới biên Min=6 ('12345') [BVA]",
+                    "BB-AUTH-04: POST Đăng ký Password dưới biên Min=8 ('1234567') [BVA]",
                     "POST", ["api", "auth", "register"],
                     body={
                         "username": "validuser_98",
                         "email": "shortpass@vga.local",
-                        "password": "12345",
+                        "password": "1234567",
                         "fullName": "Short Pass"
                     },
                     tests=T_STATUS_400,
-                    desc="BVA Invalid Lower Boundary: password = 5 chars (< 6)."
+                    desc="[KAN-45] BVA Invalid Lower Boundary: password = 7 chars (< 8)."
+                ),
+                make_req(
+                    "BB-AUTH-04B: POST Đăng ký Password vượt biên Max=16 [BVA]",
+                    "POST", ["api", "auth", "register"],
+                    body={
+                        "username": "validuser_97",
+                        "email": "longpass@vga.local",
+                        "password": "password_over_16_chars",
+                        "fullName": "Long Pass"
+                    },
+                    tests=T_STATUS_400,
+                    desc="[KAN-45][KAN-54] BVA Invalid Upper Boundary: password = 22 chars (> 16)."
                 ),
                 make_req(
                     "BB-AUTH-05: POST Đăng nhập User hợp lệ & Lưu JWT Token",
