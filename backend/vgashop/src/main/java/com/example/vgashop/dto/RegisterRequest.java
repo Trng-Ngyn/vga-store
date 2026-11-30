@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 public class RegisterRequest {
 
     @NotBlank(message = "Tên đăng nhập không được trống")
-    @Size(min = 3, max = 50, message = "Tên đăng nhập từ 3-50 ký tự")
+    @Size(min = 5, max = 12, message = "Tên đăng nhập từ 5-12 ký tự")
     private String username;
 
     @NotBlank(message = "Email không được trống")
@@ -15,7 +15,7 @@ public class RegisterRequest {
     private String email;
 
     @NotBlank(message = "Mật khẩu không được trống")
-    @Size(min = 6, message = "Mật khẩu ít nhất 6 ký tự")
+    @Size(min = 8, max = 16, message = "Mật khẩu từ 8-16 ký tự")
     private String password;
 
     private String fullName;
