@@ -399,15 +399,15 @@ def build_report():
     add_bullet(doc, "Full-Stack Web Application (React 19 Vite User/Admin Portals + Java Spring Boot 3.3.4 REST API + PostgreSQL 17 + Docker Compose)", bold_prefix="Software Type: ")
 
     add_h(doc, "1.2 Project Team", level=3)
-    add_table(doc, ["Full Name", "Role", "Email / GitHub Handle", "Primary Focus"], [
+    add_table(doc, ["Full Name", "Role", "Email / GitHub Handle", "Primary Focus (Jira KAN-1..KAN-68)"], [
         ["Nguyễn Văn Chiến", "Supervisor (GVHD)", "Giảng viên hướng dẫn UTH", "Định hướng chuyên môn, đánh giá quy trình & báo cáo"],
-        ["Trần Đình Trọng", "Leader", "trongtd0773@ut.edu.vn (@Trng-Ngyn)", "CI/CD GitHub Actions, Jira Board, Test Plan, White-Box"],
-        ["Ngô Hữu Phước", "Member", "ngohuuphuoc36@gmail.com (@NgoHuuPhuoc)", "Docker Containerization, Postman RBAC & Security Testing"],
-        ["Phan Khôi", "Member", "khoiphan252005@gmail.com (@Koi252005)", "CodeceptJS E2E Setup, Catalog/Admin Flow & Usability QA"],
-        ["Lê Minh Hiếu", "Member", "hieulm3065@ut.edu.vn (@Lehieu3065)", "JetBrains Qodana, ESLint Static Analysis & FTR Review"],
-        ["Nguyễn Văn Huy", "Member", "lehuy9095@gmail.com (@huyhuy887)", "E2E Cart/Checkout/Auth, Decision Table & State Transition"],
-        ["Duy Vũ", "Member", "duyvudao79@gmail.com (@DuyVu303)", "Unit Testing JUnit/Vitest, JaCoCo & Software Defect Reports"],
-    ], col_widths=[1.45, 1.15, 2.0, 2.1], font_size=9.5)
+        ["Trần Đình Trọng", "Leader", "trongtd0773@ut.edu.vn (@Trng-Ngyn)", "Jira/CI Setup, Auth BVA (5-12/8-16), Checkout DT, OrderService WB, BUG-01/02"],
+        ["Ngô Hữu Phước", "Member", "ngohuuphuoc36@gmail.com (@NgoHuuPhuoc)", "Docker, Categories/Brands BVA, Postman Folder 8 Security & Cloud, AdminService WB"],
+        ["Lê Minh Hiếu", "Member", "hieulm3065@ut.edu.vn (@Lehieu3065)", "Qodana, Products EP/BVA, Vitest FE, AuthService/JwtUtil WB & CFG/FTR"],
+        ["Phan Khôi", "Member", "Khoiphan252005@gmail.com (@Koi252005)", "Cart/Orders State Transition, CodeceptJS E2E, Catalog WB & Capstone Report"],
+        ["Nguyễn Văn Huy", "Member", "lehuy9095@gmail.com (@huyhuy887)", "Security SQLi/XSS, Admin E2E, CartService WB, BUG-03/04 & ESLint 9"],
+        ["Duy Vũ", "Member", "duyvudao79@gmail.com (@DuyVu303)", "Postman Collection Sync, CSV Data-Driven, Load Test 790 req, PaymentUtils WB & JaCoCo"],
+    ], col_widths=[1.35, 0.95, 2.0, 2.4], font_size=9.2)
 
     add_h(doc, "2. Product Background", level=2)
     add_p(doc, "Thị trường linh kiện máy tính hiệu năng cao, đặc biệt là Card Đồ Họa (VGA / GPU chuyên dụng cho Gaming, AI và Đồ họa 3D), đang tăng trưởng mạnh tại Việt Nam. Người mua thường gặp khó khăn khi phải tự so sánh thông số phức tạp (VRAM, bộ nhớ GDDR6/GDDR6X, công suất nguồn khuyến nghị PSU, đầu cấp nguồn, kích thước tản nhiệt) và dễ chọn sai cấu hình tương thích với PC hiện tại.")
@@ -482,7 +482,7 @@ def build_report():
 
     add_h(doc, "2. Management Approach", level=2)
     add_h(doc, "2.1 Project Process", level=3)
-    add_p(doc, "Dự án áp dụng mô hình phát triển linh hoạt Agile/Scrum kết hợp quy trình kiểm thử 5 bước (Planning & Control, Analysis & Design, Implementation & Execution, Evaluating Exit Criteria & Reporting, Test Closure). Công việc được chia thành các Sprint quản lý trực tiếp trên Jira (`KAN-1` đến `KAN-20`, tổng 19 hạng mục hoàn thành 100% trạng thái Done).")
+    add_p(doc, "Dự án áp dụng mô hình phát triển linh hoạt Agile/Scrum kết hợp quy trình kiểm thử 5 bước (Planning & Control, Analysis & Design, Implementation & Execution, Evaluating Exit Criteria & Reporting, Test Closure). Công việc được chia thành các Sprint quản lý trực tiếp trên Jira (`KAN-1` đến `KAN-68`, tổng 55 tasks; mỗi task từ `KAN-33` đến `KAN-68` gắn liền với 1 nhánh, 1 commit thật và 1 Pull Request Merged của đúng thành viên phụ trách trên GitHub).")
 
     add_h(doc, "2.2 Quality Management", level=3)
     add_bullet(doc, "Tuân thủ nguyên tắc Early Testing (Chương I): quét tĩnh Qodana & ESLint sớm trước khi tích hợp.", bold_prefix="Static & Early QA: ")
@@ -491,33 +491,43 @@ def build_report():
 
     add_h(doc, "2.3 Training Plan", level=3)
     add_table(doc, ["Training Topic", "Participants", "Duration", "Outcome"], [
-        ["JUnit 5, Mockito & JaCoCo Coverage", "Duy Vũ, Trần Đình Trọng", "2 days", "Viết 64 ca Unit Test đạt 75.8% Line Coverage"],
-        ["Postman CLI & Data-Driven CSV", "Lê Minh Hiếu, Ngô Hữu Phước", "1.5 days", "Xây dựng 54 API requests + 3 CSV EP/BVA"],
-        ["CodeceptJS + Playwright & Security", "Phan Khôi, Nguyễn Văn Huy", "2 days", "Tự động hóa 20 kịch bản E2E & kiểm thử Admin"],
-    ], col_widths=[2.1, 1.8, 0.9, 1.9], font_size=9.5)
+        ["JUnit 5, Mockito & JaCoCo Coverage", "Trần Đình Trọng, Duy Vũ", "2 days", "Viết 64 ca Unit Test đạt 75.8% Line Coverage (`KAN-57..62`)"],
+        ["Postman CLI (56 req) & Data-Driven CSV", "Ngô Hữu Phước, Duy Vũ", "1.5 days", "Xây dựng 56 API requests (8 folders) + 3 CSV EP/BVA (`KAN-44..54`)"],
+        ["CodeceptJS + Playwright & Security", "Phan Khôi, Nguyễn Văn Huy", "2 days", "Tự động hóa 20 kịch bản E2E & kiểm thử Admin (`KAN-52..53`)"],
+    ], col_widths=[2.1, 1.7, 0.8, 2.1], font_size=9.3)
 
     add_h(doc, "3. Project Deliverables", level=2)
     add_table(doc, ["#", "Deliverable", "Target Milestone", "Location / Artifact"], [
-        ["1", "Jira Backlog & QA Plan", "Week 1–2", "Jira Project KAN (KAN-1..KAN-20), Ke_Hoach_Jira...md"],
-        ["2", "CI/CD, Docker Compose & Qodana Config", "Week 3", ".github/workflows/*.yml, docker-compose.yml, qodana.yaml"],
-        ["3", "White-Box Unit Suites (BE + FE)", "Week 4–6", "src/test/java/... (64 JUnit) & redux/__tests__, utils/__tests__ (8 Vitest)"],
-        ["4", "Black-Box Postman + CSV + Performance + Security", "Week 7–9", "postman/, testing/performance_load_test.py"],
-        ["5", "CodeceptJS E2E Suite & Static FTR / Defect Docs", "Week 10–11", "e2e-tests/tests/01..07, testing/FTR...md, testing/Software_Defect_Reports.md"],
-        ["6", "Final Project & Verification Report", "Week 12", "Bao_Cao_Du_An_Va_Kiem_Chung_Phan_Mem_VGA_Store.docx"],
-    ], col_widths=[0.4, 2.2, 1.1, 3.0], font_size=9.5)
+        ["1", "Jira Backlog & QA Plan", "Week 1–2", "Jira Project KAN (KAN-1..KAN-68, 55 tasks), `testing/Jira_Sprint_Traceability_Matrix.md`"],
+        ["2", "CI/CD, Docker Compose & Qodana Config", "Week 3", "`.github/workflows/*.yml`, `docker-compose.yml`, `qodana.yaml`"],
+        ["3", "White-Box Unit Suites (BE + FE)", "Week 4–6", "`src/test/java/...` (64 JUnit) & `redux/__tests__`, `utils/__tests__` (8 Vitest)"],
+        ["4", "Black-Box Postman (56 req) + CSV + Perf + Sec", "Week 7–9", "`postman/` (56 requests / 8 folders), `testing/performance_load_test.py`"],
+        ["5", "CodeceptJS E2E Suite & Static FTR / Defect Docs", "Week 10–11", "`e2e-tests/tests/01..07`, `testing/FTR...md`, `testing/Software_Defect_Reports.md`"],
+        ["6", "Final Project & Verification Report", "Week 12", "`Bao_Cao_Du_An_Va_Kiem_Chung_Phan_Mem_VGA_Store.docx`"],
+    ], col_widths=[0.4, 2.2, 1.0, 3.1], font_size=9.3)
 
     add_h(doc, "4. Responsibility Assignments (RDSI Matrix — 6 Members)", level=2)
     add_p(doc, "Quy ước vai trò: R = Responsible (Thực hiện chính), D = Decision/Approver (Duyệt), S = Support (Hỗ trợ), I = Informed (Được thông báo).", italic=True)
     add_table(doc, ["Work Package / Task", "Trọng", "Phước", "Khôi", "Hiếu", "Huy", "Vũ"], [
-        ["Jira Sprint Setup & IEEE 829 Test Plan", "R/D", "S", "I", "I", "S", "S"],
-        ["Static Analysis (Qodana, ESLint) & FTR Review", "D", "R", "R", "R", "S", "R"],
-        ["Backend Unit Testing (JUnit 5 + JaCoCo)", "R/D", "S", "I", "I", "S", "R"],
-        ["Frontend ESLint Fixes & Vitest Unit Tests", "R", "I", "R", "R", "I", "S"],
-        ["Postman API, CSV Data-Driven & SQLi/XSS Security", "D", "R", "I", "R", "S", "S"],
-        ["CodeceptJS Playwright E2E (User & Admin)", "D", "S", "R", "S", "R", "I"],
-        ["Docker Containerization & Load Benchmark", "R/D", "R", "S", "I", "I", "S"],
-        ["Defect Log & Final Verification Report", "R/D", "R", "R", "R", "R", "R"],
-    ], col_widths=[2.8, 0.65, 0.65, 0.65, 0.65, 0.65, 0.65], font_size=9.5)
+        ["Jira Sprint Setup, CI/CD & Auth Review (KAN-3..5, 33)", "R/D", "S", "I", "I", "S", "S"],
+        ["Black-Box Auth BVA (5-12, 8-16) & Checkout DT (KAN-39, 45, 51)", "R/D", "S", "S", "S", "S", "S"],
+        ["Postman 56 reqs, Security Folder 8 & Cloud (KAN-34, 40, 46, 54, 67)", "D", "R", "I", "S", "S", "R"],
+        ["Products EP/BVA, Vitest FE & CFG/FTR Review (KAN-35, 41, 47, 55, 58, 65)", "D", "I", "S", "R", "S", "S"],
+        ["Cart/Orders State, CodeceptJS E2E & Capstone (KAN-36, 42, 48, 52, 60, 68)", "D", "S", "R", "S", "R", "I"],
+        ["Security SQLi/XSS, Admin E2E & BUG-03/04 ESLint (KAN-37, 43, 49, 53, 59, 64)", "D", "S", "S", "S", "R", "I"],
+        ["CSV Data-Driven, Load Test 790 req & JaCoCo (KAN-38, 44, 50, 56, 62, 66)", "D", "S", "I", "I", "S", "R"],
+        ["OrderService WB & BUG-01/02 Defect Fixes (KAN-57, 63)", "R/D", "S", "S", "S", "S", "R"],
+    ], col_widths=[2.95, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62], font_size=9.0)
+
+    add_p(doc, "Bảng tổng hợp phân công 36 task kiểm chứng chính (`KAN-33..KAN-68`, chia đều 6 task / thành viên, mỗi task gắn 1 Pull Request Merged trên GitHub):", space_after=4)
+    add_table(doc, ["Thành viên", "6 Jira Tasks Phụ Trách", "Nội dung bàn giao & Commit chính"], [
+        ["Trần Đình Trọng (@Trng-Ngyn)", "KAN-33, 39, 45, 51, 57, 63", "RegisterRequest BVA (5-12, 8-16), Auth/Checkout DT, OrderServiceWBTest, BUG-01/02"],
+        ["Ngô Hữu Phước (@NgoHuuPhuoc)", "KAN-34, 40, 46, 54, 61, 67", "Categories/Brands BVA, Postman Folder 8 & 56 reqs, AdminServiceWBTest, Cloud Sync"],
+        ["Lê Minh Hiếu (@Lehieu3065)", "KAN-35, 41, 47, 55, 58, 65", "Products EP/BVA, Vitest FE tests, AuthService/JwtUtilWBTest, CFG & FTR Checklist"],
+        ["Phan Nguyên Khôi (@Koi252005)", "KAN-36, 42, 48, 52, 60, 68", "Cart/Orders State Transition, CodeceptJS E2E, CatalogWBTest, Báo cáo Capstone"],
+        ["Nguyễn Văn Huy (@huyhuy887)", "KAN-37, 43, 49, 53, 59, 64", "Security SQLi/XSS, Admin E2E, CartServiceWBTest, BUG-03/04 & ESLint 9"],
+        ["Đào Duy Vũ (@DuyVu303)", "KAN-38, 44, 50, 56, 62, 66", "Postman Generator, 3 CSV Data-Driven, Load Test 790 req, PaymentUtilsWB & JaCoCo"],
+    ], col_widths=[1.75, 1.55, 3.4], font_size=9.0)
 
     add_h(doc, "5. Project Communications", level=2)
     add_table(doc, ["Communication Item", "Target", "Frequency", "Channel / Tool"], [
@@ -748,12 +758,12 @@ def build_report():
     add_h(doc, "3. Test Plan", level=2)
     add_h(doc, "3.1 Human Resources & 3.2 Test Environment & 3.3 Milestones", level=3)
     add_table(doc, ["Phase / Milestone", "Assignee(s)", "Environment / Tools", "Timeline & Status"], [
-        ["M1. Planning, Jira Setup & H2 Config", "Trần Đình Trọng, Duy Vũ", "Jira `KAN-3..KAN-5`, Spring H2", "Done (100%)"],
-        ["M2. Static Review (FTR), Qodana & ESLint", "Lê Minh Hiếu, Trọng, Khôi", "Qodana, ESLint 9 (`user` & `admin`)", "Done (Phát hiện & vá BUG-03,04,07)"],
-        ["M3. White-Box Unit Test Expansion & JaCoCo", "Duy Vũ, Trọng", "Maven + JUnit 5 + JaCoCo 0.8.12 + Vitest", "Done (64 BE + 8 FE Pass, 75.8% Cov)"],
-        ["M4. Black-Box API, CSV & Security Suite", "Ngô Hữu Phước, Lê Minh Hiếu", "Postman CLI v1.80 + Docker `8080`", "Done (54 req + 3 CSV + Security)"],
-        ["M5. E2E CodeceptJS Live & Load Benchmark", "Nguyễn Văn Huy, Phan Khôi", "Playwright Chromium + Docker `5173/5174`", "Done (20 E2E + 7 Load Scenarios)"],
-    ], col_widths=[2.2, 1.5, 1.7, 1.3], font_size=9.2)
+        ["M1. Planning, Jira Setup & API Review", "Trần Đình Trọng (KAN-3..5, 33) & cả nhóm (KAN-34..38)", "Jira `KAN`, Spring H2, GitHub CI", "Done (100%)"],
+        ["M2. Static Review (FTR), Qodana & ESLint", "Lê Minh Hiếu (KAN-65), Nguyễn Văn Huy (KAN-64)", "Qodana, ESLint 9 (`user` & `admin`)", "Done (Phát hiện & vá BUG-03,04,07)"],
+        ["M3. White-Box Unit Test & JaCoCo", "Trọng (KAN-57), Hiếu (58), Huy (59), Khôi (60), Phước (61), Vũ (62, 66)", "Maven + JUnit 5 + JaCoCo 0.8.12 + Vitest", "Done (64 BE + 8 FE Pass, 75.8% Cov)"],
+        ["M4. Black-Box API (56 req), CSV & Security", "Trọng (KAN-39,45,51), Phước (40,46,54,67), Hiếu (41,47), Khôi (42,48), Huy (43,49), Vũ (44,50)", "Postman CLI v1.80 + Docker `8080`", "Done (56 req + 3 CSV + Security)"],
+        ["M5. E2E CodeceptJS Live, Load & Defect Fix", "Phan Khôi (KAN-52, 68), Nguyễn Văn Huy (KAN-53), Duy Vũ (KAN-56), Trọng (KAN-63)", "Playwright Chromium + Docker `5173/5174`", "Done (20 E2E + 7 Load + BUG-01..02)"],
+    ], col_widths=[2.0, 2.0, 1.5, 1.2], font_size=9.0)
 
     add_h(doc, "3.4 Đánh giá mức độ áp dụng toàn bộ 7 Chương Slide (Course Syllabus Audit)", level=3)
     add_p(doc, "Trước khi hoàn thiện đồ án dựa trên tài liệu tham khảo và bản báo cáo mẫu, nhóm đã kiểm toán hiện trạng dự án so với toàn bộ 7 chương lý thuyết để bổ sung đầy đủ các phần còn thiếu:")
@@ -873,10 +883,10 @@ def build_report():
 
     add_h(doc, "5.4 Software Defect Reports (Chuẩn Chương V)", level=3)
     add_table(doc, ["Bug ID", "Summary", "Severity / Priority", "Reporter", "Status & Resolution"], [
-        ["BUG-01", "`CartService.getMyCart()` dùng `@Transactional(readOnly=true)` gây HTTP 500 user mới", "Critical / Critical", "Trần Đình Trọng", "Fixed & Verified (200 OK on Docker)"],
-        ["BUG-02", "`GET /api/settings/public` bị 403 do thiếu `.permitAll()`; `@PreAuthorize` lệch role", "Serious / Major", "Ngô Hữu Phước", "Fixed & Verified (`SEC-PUB-01` Pass)"],
-        ["BUG-03", "`ProductDetail.jsx:201` lỗi runtime `toastSuccess is not defined` (`no-undef`)", "Serious / Major", "Phan Khôi", "Fixed & Verified (Imported + Lint Clean)"],
-        ["BUG-04", "`Profile.jsx:413` lỗi runtime `axiosClient is not defined` (`no-undef`)", "Serious / Major", "Lê Minh Hiếu", "Fixed & Verified (Imported + Lint Clean)"],
+        ["BUG-01", "`CartService.getMyCart()` dùng `@Transactional(readOnly=true)` gây HTTP 500 user mới", "Critical / Critical", "Trần Đình Trọng (KAN-63)", "Fixed & Verified (200 OK on Docker)"],
+        ["BUG-02", "`GET /api/settings/public` bị 403 do thiếu `.permitAll()`; `@PreAuthorize` lệch role", "Serious / Major", "Trần Đình Trọng (KAN-63)", "Fixed & Verified (`SEC-PUB-01` Pass)"],
+        ["BUG-03", "`ProductDetail.jsx:201` lỗi runtime `toastSuccess is not defined` (`no-undef`)", "Serious / Major", "Nguyễn Văn Huy (KAN-64)", "Fixed & Verified (Imported + Lint Clean)"],
+        ["BUG-04", "`Profile.jsx:413` lỗi runtime `axiosClient is not defined` (`no-undef`)", "Serious / Major", "Nguyễn Văn Huy (KAN-64)", "Fixed & Verified (Imported + Lint Clean)"],
         ["BUG-05", "`OrderService.updateOrderStatus()` thiếu guard chặn chuyển từ `DELIVERED/CANCELLED`", "Serious / Major", "Nguyễn Văn Huy", "Open Backlog (State Test Documented)"],
         ["BUG-06", "Trùng 2 filter JWT `@Component` (`JwtAuthFilter` & `JwtFilter`) chạy lặp", "Minor / Minor", "Duy Vũ", "Open Backlog (FTR Static Finding)"],
         ["BUG-07", "`fontend/admin` thiếu `eslint.config.js` làm ESLint 9 crash; CI dùng `|| true`", "Minor / Minor", "Trần Đình Trọng", "Fixed & Verified (`npm run lint` Active)"],
@@ -899,7 +909,7 @@ def build_report():
     add_h(doc, "VI. Release Package & User Guides", level=1)
     add_h(doc, "1. Deliverable Package", level=2)
     add_table(doc, ["#", "Deliverable Item", "Storage / Path in Release Package"], [
-        ["1", "Project Schedule & Jira Board", "Atlassian Jira `https://kiemchungphanmem.atlassian.net` (`KAN-1..20`)"],
+        ["1", "Project Schedule & Jira Board", "Atlassian Jira `https://kiemchungphanmem.atlassian.net` (`KAN-1..68`, 55 tasks / 41 Merged PRs)"],
         ["2", "Source Codes (Full-Stack Monorepo)", "GitHub `Trng-Ngyn/vga-store` (`backend/vgashop`, `fontend/user`, `fontend/admin`)"],
         ["3", "Database Scripts", "`database/create_tables.sql` (16 tables) & `database/seed_vga.sql`"],
         ["4", "Automated Verification Suites", "`src/test/java/`, `redux/__tests__/`, `postman/`, `e2e-tests/`, `testing/`"],
