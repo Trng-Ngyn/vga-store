@@ -402,7 +402,7 @@ def build_report():
     add_table(doc, ["Full Name", "Role", "Email / GitHub Handle", "Primary Focus (Jira KAN-1..KAN-68)"], [
         ["Nguyễn Văn Chiến", "Supervisor (GVHD)", "Giảng viên hướng dẫn UTH", "Định hướng chuyên môn, đánh giá quy trình & báo cáo"],
         ["Trần Đình Trọng", "Leader", "trongtd0773@ut.edu.vn (@Trng-Ngyn)", "Jira/CI Setup, Auth BVA (5-12/8-16), Checkout DT, OrderService WB, BUG-01/02"],
-        ["Ngô Hữu Phước", "Member", "ngohuuphuoc36@gmail.com (@NgoHuuPhuoc)", "Docker, Categories/Brands BVA, Postman Folder 8 Security & Cloud, AdminService WB"],
+        ["Ngô Hữu Phước", "Member", "ngohuuphuoc36@gmail.com (@NgoHuuPhuoc)", "Docker, Categories/Brands BVA, Postman Security Folder & Cloud, AdminService WB"],
         ["Lê Minh Hiếu", "Member", "hieulm3065@ut.edu.vn (@Lehieu3065)", "Qodana, Products EP/BVA, Vitest FE, AuthService/JwtUtil WB & CFG/FTR"],
         ["Phan Khôi", "Member", "Khoiphan252005@gmail.com (@Koi252005)", "Cart/Orders State Transition, CodeceptJS E2E, Catalog WB & Capstone Report"],
         ["Nguyễn Văn Huy", "Member", "lehuy9095@gmail.com (@huyhuy887)", "Security SQLi/XSS, Admin E2E, CartService WB, BUG-03/04 & ESLint 9"],
@@ -492,7 +492,7 @@ def build_report():
     add_h(doc, "2.3 Training Plan", level=3)
     add_table(doc, ["Training Topic", "Participants", "Duration", "Outcome"], [
         ["JUnit 5, Mockito & JaCoCo Coverage", "Trần Đình Trọng, Duy Vũ", "2 days", "Viết 64 ca Unit Test đạt 75.8% Line Coverage (`KAN-57..62`)"],
-        ["Postman CLI (56 req) & Data-Driven CSV", "Ngô Hữu Phước, Duy Vũ", "1.5 days", "Xây dựng 56 API requests (8 folders) + 3 CSV EP/BVA (`KAN-44..54`)"],
+        ["Postman CLI (56 req) & Data-Driven CSV", "Ngô Hữu Phước, Duy Vũ", "1.5 days", "Xây dựng 56 API requests (9 folders) + 3 CSV EP/BVA (`KAN-44..54`)"],
         ["CodeceptJS + Playwright & Security", "Phan Khôi, Nguyễn Văn Huy", "2 days", "Tự động hóa 20 kịch bản E2E & kiểm thử Admin (`KAN-52..53`)"],
     ], col_widths=[2.1, 1.7, 0.8, 2.1], font_size=9.3)
 
@@ -501,7 +501,7 @@ def build_report():
         ["1", "Jira Backlog & QA Plan", "Week 1–2", "Jira Project KAN (KAN-1..KAN-68, 55 tasks), `testing/Jira_Sprint_Traceability_Matrix.md`"],
         ["2", "CI/CD, Docker Compose & Qodana Config", "Week 3", "`.github/workflows/*.yml`, `docker-compose.yml`, `qodana.yaml`"],
         ["3", "White-Box Unit Suites (BE + FE)", "Week 4–6", "`src/test/java/...` (64 JUnit) & `redux/__tests__`, `utils/__tests__` (8 Vitest)"],
-        ["4", "Black-Box Postman (56 req) + CSV + Perf + Sec", "Week 7–9", "`postman/` (56 requests / 8 folders), `testing/performance_load_test.py`"],
+        ["4", "Black-Box Postman (56 req) + CSV + Perf + Sec", "Week 7–9", "`postman/` (56 requests / 9 folders), `testing/performance_load_test.py`"],
         ["5", "CodeceptJS E2E Suite & Static FTR / Defect Docs", "Week 10–11", "`e2e-tests/tests/01..07`, `testing/FTR...md`, `testing/Software_Defect_Reports.md`"],
         ["6", "Final Project & Verification Report", "Week 12", "`Bao_Cao_Du_An_Va_Kiem_Chung_Phan_Mem_VGA_Store.docx`"],
     ], col_widths=[0.4, 2.2, 1.0, 3.1], font_size=9.3)
@@ -511,7 +511,7 @@ def build_report():
     add_table(doc, ["Work Package / Task", "Trọng", "Phước", "Khôi", "Hiếu", "Huy", "Vũ"], [
         ["Jira Sprint Setup, CI/CD & Auth Review (KAN-3..5, 33)", "R/D", "S", "I", "I", "S", "S"],
         ["Black-Box Auth BVA (5-12, 8-16) & Checkout DT (KAN-39, 45, 51)", "R/D", "S", "S", "S", "S", "S"],
-        ["Postman 56 reqs, Security Folder 8 & Cloud (KAN-34, 40, 46, 54, 67)", "D", "R", "I", "S", "S", "R"],
+        ["Postman 56 reqs (9 folders), Security & Cloud (KAN-34, 40, 46, 54, 67)", "D", "R", "I", "S", "S", "R"],
         ["Products EP/BVA, Vitest FE & CFG/FTR Review (KAN-35, 41, 47, 55, 58, 65)", "D", "I", "S", "R", "S", "S"],
         ["Cart/Orders State, CodeceptJS E2E & Capstone (KAN-36, 42, 48, 52, 60, 68)", "D", "S", "R", "S", "R", "I"],
         ["Security SQLi/XSS, Admin E2E & BUG-03/04 ESLint (KAN-37, 43, 49, 53, 59, 64)", "D", "S", "S", "S", "R", "I"],
@@ -522,11 +522,11 @@ def build_report():
     add_p(doc, "Bảng tổng hợp phân công 36 task kiểm chứng chính (`KAN-33..KAN-68`, chia đều 6 task / thành viên, mỗi task gắn 1 Pull Request Merged trên GitHub):", space_after=4)
     add_table(doc, ["Thành viên", "6 Jira Tasks Phụ Trách", "Nội dung bàn giao & Commit chính"], [
         ["Trần Đình Trọng (@Trng-Ngyn)", "KAN-33, 39, 45, 51, 57, 63", "RegisterRequest BVA (5-12, 8-16), Auth/Checkout DT, OrderServiceWBTest, BUG-01/02"],
-        ["Ngô Hữu Phước (@NgoHuuPhuoc)", "KAN-34, 40, 46, 54, 61, 67", "Categories/Brands BVA, Postman Folder 8 & 56 reqs, AdminServiceWBTest, Cloud Sync"],
+        ["Ngô Hữu Phước (@NgoHuuPhuoc)", "KAN-34, 40, 46, 54, 61, 67", "Categories/Brands BVA, Postman Security & 56 reqs, AdminServiceWBTest, Cloud Sync"],
         ["Lê Minh Hiếu (@Lehieu3065)", "KAN-35, 41, 47, 55, 58, 65", "Products EP/BVA, Vitest FE tests, AuthService/JwtUtilWBTest, CFG & FTR Checklist"],
         ["Phan Nguyên Khôi (@Koi252005)", "KAN-36, 42, 48, 52, 60, 68", "Cart/Orders State Transition, CodeceptJS E2E, CatalogWBTest, Báo cáo Capstone"],
         ["Nguyễn Văn Huy (@huyhuy887)", "KAN-37, 43, 49, 53, 59, 64", "Security SQLi/XSS, Admin E2E, CartServiceWBTest, BUG-03/04 & ESLint 9"],
-        ["Đào Duy Vũ (@DuyVu303)", "KAN-38, 44, 50, 56, 62, 66", "Postman Generator, 3 CSV Data-Driven, Load Test 790 req, PaymentUtilsWB & JaCoCo"],
+        ["Đào Duy Vũ (@DuyVu303)", "KAN-38, 44, 50, 56, 62, 66", "Folder 8 Blogs/Reviews Postman, 3 CSV Data-Driven, Load Test 790 req, PaymentUtilsWB & JaCoCo"],
     ], col_widths=[1.75, 1.55, 3.4], font_size=9.0)
 
     add_h(doc, "5. Project Communications", level=2)
@@ -810,7 +810,7 @@ def build_report():
     ], col_widths=[1.7, 1.8, 3.2], font_size=9.2)
 
     add_h(doc, "4.4 Non-Functional Security, Performance & Error Guessing Test Design", level=3)
-    add_bullet(doc, "Security Test Suite (`Folder 8 Postman`): Thử SQLi qua Query & Path ID, SQLi Auth Bypass tại `/api/auth/login`, XSS Payload `<script>alert(1)</script>`, Tampered JWT signature (`eyJhbGci...invalidSignature`), và kiểm tra public access `/api/settings/public`.", bold_prefix="Security Tests: ")
+    add_bullet(doc, "Security Test Suite (`Folder 9 Postman`): Thử SQLi qua Query & Path ID, SQLi Auth Bypass tại `/api/auth/login`, XSS Payload `<script>alert(1)</script>`, Tampered JWT signature (`eyJhbGci...invalidSignature`), và kiểm tra public access `/api/settings/public`.", bold_prefix="Security Tests: ")
     add_bullet(doc, "Performance Load Test (`testing/performance_load_test.py`): Kịch bản `LOAD-01` đến `LOAD-07` giả lập 10 đến 25 người dùng truy cập đồng thời qua ThreadPool đo tổng 790 HTTP requests tới Backend API & 2 Frontend Nginx containers.", bold_prefix="Load & Stress Benchmark: ")
 
     # =========================================================================
@@ -851,7 +851,7 @@ def build_report():
         return (str(iters), f"{reqs.get('executed', 0)} req / {reqs.get('failed', 0)} fail", f"{asrt.get('executed', 0)} pass / {asrt.get('failed', 0)} fail", f"{st} ({d.get('total_duration', '')})")
 
     pm_rows = [
-        ["Full Suite (8 Folders incl. SQLi/XSS/JWT Security)", *fmt_pm(p_full)],
+        ["Full Suite (9 Folders incl. SQLi/XSS/JWT Security)", *fmt_pm(p_full)],
         ["Data-Driven Login (`data_login_test.csv`)", *fmt_pm(p_dd_l)],
         ["Data-Driven Search (`data_search_test.csv`)", *fmt_pm(p_dd_s)],
         ["Data-Driven Checkout BVA (`data_checkout_bva.csv`)", *fmt_pm(p_dd_c)],
