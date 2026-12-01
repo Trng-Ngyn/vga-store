@@ -503,7 +503,30 @@ collection_data = {
             ]
         },
         {
-            "name": "7. Blogs, Reviews, Settings & RBAC Admin Security",
+            "name": "7. Admin Settings & RBAC Security",
+            "item": [
+                make_req(
+                    "BB-MISC-05: GET Cấu hình hệ thống khi đã đăng nhập (/api/settings/public)",
+                    "GET", ["api", "settings", "public"],
+                    token_var="jwtToken",
+                    tests=T_STATUS_200
+                ),
+                make_req(
+                    "BB-SEC-01: RBAC - User thường truy cập /api/admin/dashboard bị chặn [403]",
+                    "GET", ["api", "admin", "dashboard"],
+                    token_var="jwtToken",
+                    tests=T_FORBIDDEN
+                ),
+                make_req(
+                    "BB-SEC-02: RBAC - User thường truy cập /api/admin/settings bị chặn [403]",
+                    "GET", ["api", "admin", "settings"],
+                    token_var="jwtToken",
+                    tests=T_FORBIDDEN
+                ),
+            ]
+        },
+        {
+            "name": "8. Blogs & Reviews",
             "item": [
                 make_req(
                     "BB-MISC-01: GET Danh sách bài viết Blog",
@@ -529,28 +552,10 @@ collection_data = {
                     "GET", ["api", "blogs", "featured"],
                     tests=T_STATUS_200
                 ),
-                make_req(
-                    "BB-MISC-05: GET Cấu hình hệ thống khi đã đăng nhập (/api/settings/public)",
-                    "GET", ["api", "settings", "public"],
-                    token_var="jwtToken",
-                    tests=T_STATUS_200
-                ),
-                make_req(
-                    "BB-SEC-01: RBAC - User thường truy cập /api/admin/dashboard bị chặn [403]",
-                    "GET", ["api", "admin", "dashboard"],
-                    token_var="jwtToken",
-                    tests=T_FORBIDDEN
-                ),
-                make_req(
-                    "BB-SEC-02: RBAC - User thường truy cập /api/admin/settings bị chặn [403]",
-                    "GET", ["api", "admin", "settings"],
-                    token_var="jwtToken",
-                    tests=T_FORBIDDEN
-                ),
             ]
         },
         {
-            "name": "8. Security Testing (SQLi, XSS, Tampered JWT & Public Config)",
+            "name": "9. Security Testing (SQLi, XSS, Tampered JWT & Public Config)",
             "item": [
                 make_req(
                     "SEC-PUB-01: GET /api/settings/public không cần JWT [Public 200]",
